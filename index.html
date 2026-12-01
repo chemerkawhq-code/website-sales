@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kelaslah — Buat Video Animasi Bisnes Guna AI | RM49</title>
+<meta name="description" content="Kelas video: buat video animasi untuk bisnes guna AI, dengan suara latar Bahasa Melayu dari ElevenLabs. RM49. Tonton terus di website.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Token warna — warna jenama kelaslah: kuning #ffcf3f ===== */
+:root{
+  --bg:#0b0d12;
+  --surface:#141821;
+  --surface-2:#1b2030;
+  --line:#262c3d;
+  --text:#eef1f6;
+  --muted:#a3abba;
+  --brand:#ffcf3f;        /* warna jenama utama */
+  --brand-ink:#14110a;    /* teks di atas warna jenama */
+  --radius:16px;
+  --wrap:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);
+  font-size:17px;line-height:1.6;
+  padding-bottom:84px; /* ruang untuk bar melekat di telefon */
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+strong{font-weight:800}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.narrow{max-width:720px}
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(1.7rem,6.4vw,2.9rem);font-weight:800}
+h2{font-size:clamp(1.45rem,5.4vw,2.2rem);font-weight:800;margin-bottom:20px}
+h3{font-size:1.1rem;font-weight:800}
+p+p{margin-top:14px}
+.muted{color:var(--muted)}
+.hl{color:var(--brand)}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);
+  padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.center{text-align:center}
+
+/* ===== Butang CTA ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:56px;padding:14px 22px;
+  background:var(--brand);color:var(--brand-ink);
+  font-family:inherit;font-weight:800;font-size:1.02rem;line-height:1.25;text-align:center;text-decoration:none;
+  border-radius:12px;border:0;cursor:pointer;
+  box-shadow:0 8px 24px -8px color-mix(in srgb,var(--brand) 60%,transparent);
+  transition:transform .15s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:focus-visible,.yt:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.cta-note{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
+
+/* ===== 1. Bar atas ===== */
+.topbar{background:var(--brand);color:var(--brand-ink);font-size:.88rem;font-weight:600;
+  text-align:center;padding:9px 16px;line-height:1.4}
+
+/* ===== 2. Hero ===== */
+.hero{padding-top:40px}
+.hero .sub{font-size:1.15rem;font-weight:800;margin:16px 0 12px}
+.hero p.lead{color:var(--muted)}
+.hero .btn{margin-top:24px}
+
+/* ===== Video (lite YouTube: imej dulu, iframe bila ditekan) ===== */
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;
+  background:#000;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.yt:hover img{opacity:1}
+.yt::after{content:"";position:absolute;left:50%;top:50%;width:68px;height:48px;
+  transform:translate(-50%,-50%);border-radius:14px;background:var(--brand)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2314110a' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/26px no-repeat;
+  box-shadow:0 6px 20px rgba(0,0,0,.45)}
+iframe.yt-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);display:block}
+.hero .video{margin-top:26px}
+
+/* ===== Kad ===== */
+.cards{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--surface-2);color:var(--brand);font-weight:800;margin-bottom:12px}
+
+/* ===== Senarai ===== */
+.list{list-style:none;display:grid;gap:12px}
+.list li{position:relative;padding-left:32px}
+.list li::before{position:absolute;left:0;top:0;font-weight:800}
+.x li::before{content:"✕";color:#ff7a7a}
+.ok li::before{content:"✓";color:var(--brand)}
+.closing-line{margin-top:22px;font-weight:600}
+
+/* ===== Langkah demi langkah ===== */
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 20px 20px 72px}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;
+  display:grid;place-items:center;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800}
+.steps h3{margin-bottom:4px}
+.steps p{color:var(--muted)}
+
+/* ===== Bukti ===== */
+.proof-grid{display:grid;gap:16px;margin-top:24px}
+.after-proof{margin-top:32px}
+
+/* ===== Isi kandungan ===== */
+.stat{font-size:1.25rem;font-weight:800;margin-bottom:18px}
+.modules{list-style:none;display:grid;gap:10px;counter-reset:m}
+.modules li{counter-increment:m;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.modules li::before{content:counter(m);grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;
+  border-radius:8px;background:var(--surface-2);color:var(--brand);font-weight:800}
+.modules .count{font-size:.85rem;color:var(--brand);font-weight:600;margin-left:6px}
+.modules p{color:var(--muted);font-size:.95rem}
+
+/* ===== Untuk siapa ===== */
+.fit{display:grid;gap:14px}
+.fit .card h3{margin-bottom:14px}
+
+/* ===== Harga ===== */
+.price-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:2px solid var(--brand);border-radius:20px;padding:28px 22px;max-width:520px;margin:0 auto}
+.price-card .name{font-weight:600;color:var(--muted)}
+.price{font-size:3rem;font-weight:800;line-height:1;margin:8px 0 22px}
+.price small{font-size:1rem;color:var(--muted);font-weight:600}
+.price-card .list{margin-bottom:22px}
+.notice{background:var(--bg);border-left:4px solid var(--brand);border-radius:8px;
+  padding:14px 16px;font-size:.93rem;color:var(--muted);margin-bottom:22px}
+.notice strong{color:var(--text)}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 18px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:1.5rem;color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq .ans{padding:0 18px 18px;color:var(--muted)}
+
+/* ===== Penutup & footer ===== */
+.closing p{font-size:1.1rem}
+.closing .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* ===== Bar melekat (telefon sahaja) ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky .inner{display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto}
+.sticky .p{font-weight:800;font-size:1.25rem;white-space:nowrap}
+.sticky .p small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);line-height:1}
+.sticky .btn{min-height:48px;padding:10px 16px;font-size:.95rem;box-shadow:none}
+
+/* ===== Tablet ===== */
+@media (min-width:640px){
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .fit{grid-template-columns:1fr 1fr}
+  .btn.auto{width:auto;min-width:340px}
+}
+/* ===== Desktop ===== */
+@media (min-width:960px){
+  body{padding-bottom:0}
+  .sticky{display:none}
+  section{padding:88px 0}
+  .hero{padding-top:64px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .hero .video{margin-top:0}
+  .proof-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{padding:72px 22px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. Bar atas -->
+<div class="topbar">Kelas video: buat video animasi untuk bisnes guna AI. <strong>RM49.</strong> Tonton terus di website.</div>
+
+<main>
+
+<!-- 2. Hero / Hook -->
+<section class="hero" id="mula">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Untuk pemilik bisnes kecil yang rakam suara sendiri untuk video promosi</span>
+      <h1>Dari rakam semula voiceover berkali-kali sebab tersasul di ayat terakhir… ke <span class="hl">suara latar Bahasa Melayu yang jelas</span>, terus diselaraskan dengan animasi</h1>
+      <p class="sub">Tanpa mikrofon. Tanpa cari bilik senyap.</p>
+      <p class="lead">Tulis skrip, pilih suara di ElevenLabs, dan biar skill kelaslah satukan suara, animasi, kesan bunyi dan muzik jadi satu video. Dengar contohnya di bawah.</p>
+      <!-- 3. CTA -->
+      <a class="btn" href="#harga" data-cta="hero">Saya Nak Belajar Buat Video Animasi — RM49</a>
+    </div>
+    <div class="video">
+      <button class="yt" type="button" data-id="XaCYCAe-0AM" aria-label="Main video contoh kelaslah">
+        <img src="https://i.ytimg.com/vi/XaCYCAe-0AM/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high">
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Masalah -->
+<section id="masalah">
+  <div class="wrap">
+    <h2>Anda tahu video dengan suara lebih menarik perhatian. Tapi:</h2>
+    <div class="cards three">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>Rakam suara sendiri makan masa.</h3>
+        <p>Tersasul, rakam semula. Bunyi kipas masuk, rakam semula. Akhirnya, satu video ambil masa satu petang.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>Upah orang buat video, lambat dan berulang.</h3>
+        <p>Tunggu draf. Minta ubah. Tunggu lagi. Setiap kali nak promosi baru, ulang dari awal.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>Nak buat sendiri, tapi software edit terlalu rumit.</h3>
+        <p>Timeline, keyframe, layer. Anda urus bisnes, bukan studio animasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Kos kalau tak bertindak -->
+<section id="kos">
+  <div class="wrap narrow">
+    <h2>Kalau tak ada yang berubah:</h2>
+    <ul class="list x">
+      <li>Produk anda terus tenggelam di feed, antara video yang rupanya sama.</li>
+      <li>Setiap video baru masih bergantung pada orang lain.</li>
+      <li>Idea promosi tertangguh sebab "nanti cari orang buatkan".</li>
+    </ul>
+    <p class="closing-line">Idea anda bagus. Cuma belum ada cara untuk jadikannya video.</p>
+  </div>
+</section>
+
+<!-- Langkah demi langkah (diringkaskan daripada hook) -->
+<section id="langkah">
+  <div class="wrap">
+    <h2>Cara ia berfungsi: 3 langkah</h2>
+    <ol class="steps">
+      <li>
+        <h3>Tulis skrip</h3>
+        <p>Tulis apa yang anda nak sampaikan dalam video promosi.</p>
+      </li>
+      <li>
+        <h3>Pilih suara di ElevenLabs</h3>
+        <p>Pilih suara Bahasa Melayu yang sesuai. Tanpa mikrofon, tanpa rakam semula.</p>
+      </li>
+      <li>
+        <h3>Skill kelaslah satukan semuanya</h3>
+        <p>Suara, animasi, kesan bunyi dan muzik jadi satu video.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. Bukti -->
+<section id="bukti">
+  <div class="wrap">
+    <h2>Bukti paling kuat ialah video itu sendiri</h2>
+    <p class="muted">Ini contoh video yang dihasilkan dengan skill kelaslah:</p>
+    <div class="proof-grid">
+      <button class="yt" type="button" data-id="1BQP_r9_0P0" aria-label="Main contoh video 1"><img src="https://i.ytimg.com/vi/1BQP_r9_0P0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></button>
+      <button class="yt" type="button" data-id="HElSO8_4Qhw" aria-label="Main contoh video 2"><img src="https://i.ytimg.com/vi/HElSO8_4Qhw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></button>
+      <button class="yt" type="button" data-id="hzVOnRS5n0k" aria-label="Main contoh video 3"><img src="https://i.ytimg.com/vi/hzVOnRS5n0k/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></button>
+      <button class="yt" type="button" data-id="L_kmSNPWy5E" aria-label="Main contoh video 4"><img src="https://i.ytimg.com/vi/L_kmSNPWy5E/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></button>
+      <button class="yt" type="button" data-id="2kUK-gz_xww" aria-label="Main contoh video 5"><img src="https://i.ytimg.com/vi/2kUK-gz_xww/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></button>
+    </div>
+    <div class="after-proof center">
+      <a class="btn auto" href="#harga" data-cta="bukti">Saya Nak Belajar Buat Video Animasi — RM49</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Isi kandungan -->
+<section id="isi">
+  <div class="wrap narrow">
+    <h2>Apa yang anda dapat dalam kelas</h2>
+    <p class="stat"><span class="hl">16 video.</span> Lebih 55 minit.</p>
+    <ol class="modules">
+      <li><h3>Mula Di Sini <span class="count">2 video</span></h3><p>Pengenalan kelas.</p></li>
+      <li><h3>Persediaan <span class="count">4 video</span></h3><p>Pasang Claude Code, ElevenLabs dan skill kelaslah.</p></li>
+      <li><h3>Video Pertama <span class="count">5 video</span></h3><p>Bina video animasi pertama anda, langkah demi langkah.</p></li>
+      <li><h3>Mahir <span class="count">4 video</span></h3><p>Teknik untuk hasil yang lebih kemas dan hidup.</p></li>
+      <li><h3>Kajian Kes <span class="count">1 video</span></h3><p>Satu projek video, dari idea hingga siap.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. Untuk siapa / bukan untuk siapa -->
+<section id="siapa">
+  <div class="wrap">
+    <h2>Kelas ini sesuai untuk anda?</h2>
+    <div class="fit">
+      <div class="card">
+        <h3>Kelas ini untuk anda kalau:</h3>
+        <ul class="list ok">
+          <li>Anda buat promosi bisnes sendiri di media sosial.</li>
+          <li>Anda ada komputer, sama ada Windows atau Mac.</li>
+          <li>Anda sanggup langgan Claude untuk hasilkan video.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Kelas ini bukan untuk anda kalau:</h3>
+        <ul class="list x">
+          <li>Anda nak buat video dari telefon sahaja.</li>
+          <li>Anda nak video rakaman kamera atau live-action.</li>
+          <li>Anda tak mahu langgan apa-apa tool tambahan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Harga -->
+<section id="harga">
+  <div class="wrap">
+    <div class="price-card">
+      <p class="name">kelaslah</p>
+      <p class="price">RM49 <small>bayar sekali</small></p>
+      <ul class="list ok">
+        <li>16 video kelas, lebih 55 minit</li>
+        <li>Skill kelaslah</li>
+        <li>Tonton di website, dari telefon atau laptop</li>
+        <li>Akses seumur hidup</li>
+      </ul>
+      <p class="notice"><strong>Penting:</strong> RM49 ialah harga kelas. Langganan Claude dibuat atas akaun anda sendiri dan dibayar berasingan. ElevenLabs ada pelan percuma.</p>
+      <!-- TODO: ganti href="#harga" dengan pautan checkout sebenar (semua butang data-cta) -->
+      <a class="btn" href="#harga" data-cta="harga">Saya Nak Join kelaslah — RM49</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section id="faq">
+  <div class="wrap narrow">
+    <h2>Soalan lazim</h2>
+    <div class="faq">
+      <details>
+        <summary>Saya tak pandai coding. Boleh ikut?</summary>
+        <div class="ans"><p>Boleh. Anda tak perlu tulis kod sendiri. Anda bagi arahan dalam bahasa biasa. Tapi anda perlu pasang Claude Code dan guna terminal sedikit. kelaslah tunjuk langkah demi langkah.</p></div>
+      </details>
+      <details>
+        <summary>Ada kos lain selain RM49?</summary>
+        <div class="ans"><p>Ada, satu sahaja: langganan Claude untuk guna Claude Code. Langganan ini atas akaun anda sendiri, untuk kegunaan anda sendiri. Ia bukan sebahagian daripada bayaran RM49.</p><p>ElevenLabs (untuk suara, bunyi dan muzik) boleh digunakan secara percuma.</p></div>
+      </details>
+      <details>
+        <summary>Boleh buat video dari telefon?</summary>
+        <div class="ans"><p>Kelas boleh ditonton dari telefon. Tapi untuk buat video, anda perlukan komputer.</p></div>
+      </details>
+      <details>
+        <summary>Suara Bahasa Melayu bunyi macam robot ke?</summary>
+        <div class="ans"><p>Anda boleh dengar contoh suara Bahasa Melayu dalam video di atas. Kualitinya bergantung pada suara yang dipilih dan cara skrip ditulis. Dalam kelas, anda akan belajar cara pilih suara yang sesuai.</p></div>
+      </details>
+      <details>
+        <summary>Berapa lama saya boleh akses kelas?</summary>
+        <div class="ans"><p>Seumur hidup. Bayar sekali, tonton bila-bila masa.</p></div>
+      </details>
+      <details>
+        <summary>Perlu ada pengalaman edit video atau design?</summary>
+        <div class="ans"><p>Tak perlu. Anda tak sentuh timeline atau keyframe. Anda cuma terangkan video yang anda mahu, dan AI yang bina.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Penutup -->
+<section class="closing">
+  <div class="wrap narrow center">
+    <h2>Skrip promosi anda dah ada.</h2>
+    <p>Sekarang, jadikan ia video animasi. Dengan suara yang jelas, bunyi dan muzik.</p>
+    <p class="muted">Tanpa rakam semula. Tanpa software edit yang rumit.</p>
+    <a class="btn auto" href="#harga" data-cta="penutup">Ya, Saya Nak Join kelaslah — RM49</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© kelaslah</div>
+</footer>
+
+<!-- Bar melekat di bawah skrin (telefon sahaja) -->
+<div class="sticky" aria-label="Beli kelas">
+  <div class="inner">
+    <div class="p"><small>kelaslah</small>RM49</div>
+    <a class="btn" href="#harga" data-cta="sticky">Saya Nak Join</a>
+  </div>
+</div>
+
+<script>
+// Lite YouTube: muat iframe hanya bila ditekan (halaman lebih laju)
+document.querySelectorAll('.yt').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.className='yt-frame';
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    b.replaceWith(f);
+  });
+});
+</script>
+</body>
+</html>
